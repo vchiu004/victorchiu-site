@@ -15,7 +15,7 @@
 
   --display: "Archivo Black", "Helvetica Neue", Arial, sans-serif;
   --body:    "Newsreader", Georgia, serif;
-  --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono:    "Newsreader", Georgia, serif;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --max:    1440px;
@@ -162,7 +162,7 @@ a { color: var(--ink); text-decoration: none; }
 
 .index-row {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) 9rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 9rem 7.5rem;
   align-items: baseline;
   gap: 1.25rem;
   padding-block: clamp(1.1rem, 2.5vw, 1.9rem);
@@ -205,6 +205,24 @@ a { color: var(--ink); text-decoration: none; }
 
 .index-row:hover::before,
 .index-row:focus-visible::before { opacity: 1; }
+
+/* Visible thumbnail for rows that carry an image */
+.index-row[style*="--row-img"]::after {
+  content: "";
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-image: var(--row-img);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.85);
+  border-radius: 1px;
+}
+
+.index-row:hover::after,
+.index-row:focus-visible::after { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .index-row::before { transition: none; }
@@ -919,26 +937,6 @@ a { color: var(--ink); text-decoration: none; }
   justify-content: space-between;
 }
 
-/* ---------- video embeds ----------
-   YouTube iframes, framed in the heavy rule like the Bandcamp
-   players so they read as deliberate insets. The padding-top
-   wrapper keeps 16:9 at any width. */
-.video-frame {
-  position: relative;
-  padding-top: 56.25%;
-  border: var(--rule-heavy);
-  background: var(--ink);
-}
-
-.video-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
 /* ---------- diagram ---------- */
 .diagram {
   border: var(--rule-heavy);
@@ -1167,6 +1165,11 @@ a { color: var(--ink); text-decoration: none; }
   .index-row {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+  }
+  .index-row[style*="--row-img"]::after {
+    grid-column: 1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
   }
   .index-meta { text-align: left; }
   .entry { grid-template-columns: 1fr; gap: 0.35rem; }
